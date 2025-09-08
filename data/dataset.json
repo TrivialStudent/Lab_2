@@ -1,0 +1,23 @@
+[
+    {
+        "title": "Adventures of Bao",
+        "author": "Gia Bao Le",
+        "pages": 100,
+        "rating": 4.9,
+        "ISBN": "111"
+    },
+    {
+        "title": "Vietnam is beautiful",
+        "author": "Gia Bao Le",
+        "pages": 100,
+        "rating": 4.9,
+        "ISBN": "111"
+    },
+    {
+        "title": "Adventure",
+        "author": "Lorcan Purcell",
+        "pages": 100,
+        "rating": 5.0,
+        "ISBN": "911"
+    }
+]
