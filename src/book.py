@@ -9,7 +9,7 @@ class Book:
     pages: int
     rating: float
     ISBN: str
-
+    status: bool
     def book_to_json(self, json_data = "C:/Users/Stoic/OneDrive/Desktop/Lab_02/data/dataset.json"):
         try:
             with open(json_data, 'r') as f:
@@ -35,7 +35,8 @@ class Book:
                 f"Author: {self.author},\n"
                 f"# of Pages: {self.pages},\n"
                 f"Rating: {self.rating},\n"
-                f"ISBN: {self.ISBN}")
+                f"ISBN: {self.ISBN},\n"
+                f"Status: { 'available' if self.status else 'checked out'}")
 
 
 
