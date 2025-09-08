@@ -12,7 +12,8 @@ def intro():
     print("3: delete a book")
     print("4: edit a book")
     print("5: see full catalog")
-    print("6: quit :(")
+    print("6: sort catalog")
+    print("7: quit :(")
 
 def get_step():
     try:
@@ -73,5 +74,6 @@ def add_book():
 
 
 if __name__ == '__main__':
-    add_book()
-
+    book1 = Book("Adventure of Lorcan", "Lorcan Purcell", 100, 4.5, "1022", True)
+    #lib.add_book(book1)
+    print(book1)

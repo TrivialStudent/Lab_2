@@ -67,4 +67,13 @@ class Library:
                     setattr(book, key, value)
             return book
 
+    def sort_by_alphabet(self, start, param="title"):
+        if start.lower() == "descending":
+            return sorted(self.books, key=lambda book: getattr(book, param))
+        elif start.lower() == "ascending":
+            return sorted(self.books, key=lambda book: getattr(book,param), reverse=True)
+        else:
+            print("Please enter ascending or descending for the first parameter")
+
+
 
