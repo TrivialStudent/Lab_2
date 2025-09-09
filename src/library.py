@@ -66,9 +66,10 @@ class Library:
         self.books.append(book)
         self._save_all()
 
-    def update(self, title: str, **kwargs):
+    def update(self, title_update: str, **kwargs):
         for book in self.books:
-            if book.title.lower() == title.lower():
+            if book.title.lower() == title_update.lower():
+                print(f"Book: {book.title} was found")
                 for key, value in kwargs.items():
                     setattr(book, key, value)
             return book

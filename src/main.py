@@ -4,17 +4,6 @@ from library import Library
 lib = Library()
 
 
-def intro():
-    print("Welcome To Santos Library!")
-    print("To begin, please enter a selection 1-6 (ints only!)")
-    print("1: add a book")
-    print("2: search for a book")
-    print("3: delete a book")
-    print("4: edit a book")
-    print("5: see full catalog")
-    print("6: sort catalog")
-    print("7: quit :(")
-
 def get_step():
     try:
         choice = int(input("Enter your choice: "))
@@ -67,11 +56,56 @@ def add_book():
     lib.add_book(new_book)
     print(f"Following book added:\n{new_book}")
 
+def delete_book():
+    print("So you want to delete a book, please enter the title below")
+    title = input("title: ")
+    print(f"-----------------------------\ndeleted book:\n{lib.delete(title)}")
 
+def update_book():
+    print("So you want to update a book, please enter the title, then **kwargs arguments for each key-value pair you wish to update")
+    title = input("title: ")
+    key_value = input("**kwargs arguments: (title=str, author=str, pages=int, rating=float, ISBN=str, status=bool): ")
+    parsed_data = {}
+    pairs = key_value.split(",")
+    for pair in pairs:
+        if "=" in pair:
+            key, value = pair.split("=", 1)
+            parsed_data[key.strip()] = value.strip()
+        else:
+            print(f"Skipped invalid pair: {pair}")
+    print(lib.update(title,**parsed_data))
+
+def introduction():
+    while True:
+        print("Welcome To Santos Library!")
+        print("To begin, please enter a selection 1-6 (ints only!)")
+        print("1: add a book")
+        print("2: search for a book")
+        print("3: delete a book")
+        print("4: edit a book")
+        print("5: see full catalog")
+        print("6: sort catalog")
+        print("7: quit :(")
+        try:
+            choice = int(input("Enter your choice: "))
+            if choice > 1 and choice < 6:
+                if choice == 1:
+                    add_book()
+                elif choice == 2:
+                    search_book()
+                elif choice == 3:
+                    delete_book()
+                elif choice == 4:
+                    update_book()
+
+
+        except ValueError:
+            "ENTER AN INTEGER"
 
 
 
 
 
 if __name__ == '__main__':
-    lib.export_to_csv()
+    print(lib.view_all())
+    introduction()
