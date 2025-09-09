@@ -1,0 +1,42 @@
+[
+    {
+        "title": "Shadows of Eternity",
+        "author": "Maya Sterling",
+        "pages": 342,
+        "rating": 4.2,
+        "ISBN": "978-0451",
+        "status": true
+    },
+    {
+        "title": "The Quantum Voyage",
+        "author": "Alan Torres",
+        "pages": 198,
+        "rating": 3.9,
+        "ISBN": "978-1734",
+        "status": false
+    },
+    {
+        "title": "Gardens of the Moonlight",
+        "author": "Sophia Chen",
+        "pages": 415,
+        "rating": 4.7,
+        "ISBN": "978-9328",
+        "status": true
+    },
+    {
+        "title": "Whispers in the Library",
+        "author": "Ethan Walsh",
+        "pages": 276,
+        "rating": 4.0,
+        "ISBN": "978-6205",
+        "status": false
+    },
+    {
+        "title": "Algorithm of Dreams",
+        "author": "Nora Patel",
+        "pages": 501,
+        "rating": 4.8,
+        "ISBN": "978-8842",
+        "status": true
+    }
+]

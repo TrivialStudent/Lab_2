@@ -74,6 +74,4 @@ def add_book():
 
 
 if __name__ == '__main__':
-    book1 = Book("Adventure of Lorcan", "Lorcan Purcell", 100, 4.5, "1022", True)
-    #lib.add_book(book1)
-    print(book1)
+    lib.export_to_csv()

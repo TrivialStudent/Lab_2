@@ -10,7 +10,7 @@ class Book:
     rating: float
     ISBN: str
     status: bool
-    def book_to_json(self, json_data = "C:/Users/Stoic/OneDrive/Desktop/Lab_02/data/dataset.json"):
+    def book_to_json(self, json_data = "dataset.json"):
         try:
             with open(json_data, 'r') as f:
                 data = json.load(f)
@@ -23,7 +23,7 @@ class Book:
 
 
     @classmethod
-    def json_to_book(cls, title, json_data = "C:/Users/Stoic/OneDrive/Desktop/Lab_02/data/dataset.json"):
+    def json_to_book(cls, title, json_data = "dataset.json"):
         with open(json_data, 'r') as f:
             data = json.load(f)
             for book in data:

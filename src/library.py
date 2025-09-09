@@ -1,9 +1,10 @@
 from book import Book
 import json
+import pandas as pd
 
 
 class Library:
-    def __init__(self, path="C:/Users/Stoic/OneDrive/Desktop/Lab_02/data/dataset.json"):
+    def __init__(self, path="dataset.json"):
         self.path = path
         self.books = self._load_books()
 
@@ -21,6 +22,11 @@ class Library:
             json.dump([book.__dict__ for book in self.books], f, indent=4)
     def view_all(self):
         return self.books
+
+    def export_to_csv(self):
+        df = pd.DataFrame([book.__dict__ for book in self.books])
+        print(df)
+        df.to_csv("C:/Users/Stoic/OneDrive/Desktop/Lab2/Lab_2/data/export.csv", index=False)
 
     def delete(self, title: str):
         for index, book in enumerate(self.books):
