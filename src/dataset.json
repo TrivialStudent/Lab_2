@@ -8,9 +8,9 @@
         "status": false
     },
     {
-        "title": "Gardens of the Moonlight",
-        "author": "Sophia Chen",
-        "pages": 415,
+        "title": "NEWWORLD",
+        "author": "dada",
+        "pages": 100000000000,
         "rating": 4.7,
         "ISBN": "978-9328",
         "status": true
@@ -29,6 +29,38 @@
         "pages": 501,
         "rating": 4.8,
         "ISBN": "978-8842",
+        "status": true
+    },
+    {
+        "title": "1",
+        "author": "1",
+        "pages": 1,
+        "rating": 1.0,
+        "ISBN": "1",
+        "status": true
+    },
+    {
+        "title": "poop",
+        "author": "poopy",
+        "pages": 10000,
+        "rating": 5.0,
+        "ISBN": "10010100",
+        "status": true
+    },
+    {
+        "title": "hello friends",
+        "author": "lorcan",
+        "pages": 1000200302,
+        "rating": 5.0,
+        "ISBN": "1034923",
+        "status": true
+    },
+    {
+        "title": "lorcans adventure",
+        "author": "lorcan p",
+        "pages": 420,
+        "rating": 5.0,
+        "ISBN": "999",
         "status": true
     }
 ]

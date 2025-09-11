@@ -30,7 +30,7 @@ class Library:
         #turns self.books into CSV using pandas
         df = pd.DataFrame([book.__dict__ for book in data])
         print(df)
-        df.to_csv("C:/Users/Stoic/OneDrive/Desktop/Lab2/Lab_2/data/export.csv", index=False)
+        df.to_csv("C:/Users/Stoic/OneDrive/Desktop/Lab_02/data/export.csv", index=False)
 
     def delete(self, title: str):
         for index, book in enumerate(self.books):
@@ -45,9 +45,14 @@ class Library:
         results = []
         for index, book in enumerate(self.books):
             for key,value in kwargs.items():
-                #checks if values from kwargs parameter matches up with given book values, if so appends to results
-                if getattr(book, key, None) == value and book not in results:
+                searchValue = utils.filter_for_search(self, key, value)
+                bookValue = getattr(book, key, None)
+                if isinstance(bookValue, str) and isinstance(searchValue, str):
+                    if bookValue.lower() == searchValue.lower() and book not in results:
+                        results.append(book)
+                elif bookValue == searchValue and book not in results:
                     results.append(book)
+                #checks if values from kwargs parameter matches up with given book values, if so appends to results
 
         return results if results else None
 
@@ -56,11 +61,13 @@ class Library:
         for book in self.books:
             matches = []
             for key,value in kwargs.items():
-                #matches will be a list of bools, reset each iteration. Checks if every value in kwargs parameter matches every book parameter
-                matches.append(getattr(book, key) == value)
-            #makes sure every match is equal to true
-            if matches and all(matches):
-                search_res.append(book)
+                searchValue = utils.filter_for_search(self, key, value)
+                bookValue = getattr(book, key, None)
+                if isinstance(bookValue, str) and isinstance(searchValue, str):
+                    if bookValue.lower() == searchValue.lower() and book not in matches:
+                        matches.append(book)
+                elif bookValue == searchValue and book not in matches:
+                    matches.append(book)
         return search_res
 
 
@@ -71,27 +78,28 @@ class Library:
                 return None
         self.books.append(book)
         self._save_all()
+        return book
 
     def update(self, title_update: str, **kwargs):
         for book in self.books:
             if book.title.lower() == title_update.lower():
                 print(f"Book: {book.title} was found")
-                def check_type(key, value):
-                    if key == "pages":
+                def check_type(key1, value1):
+                    if key1 == "pages":
                         try:
-                            return int(value)
+                            return int(value1)
                         except ValueError:
                             print("Invalid pages value")
                             return None
-                    if key == "rating":
+                    if key1 == "rating":
                         try:
-                            return float(value)
+                            return float(value1)
                         except ValueError:
                             print("Invalid rating")
                             return None
-                    if key == "status":
-                        return utils.check_bool(value)
-                    return value
+                    if key1 == "status":
+                        return utils.check_bool(value1)
+                    return value1
                 for key, value in kwargs.items():
                     try:
                         new_val = check_type(key, value)

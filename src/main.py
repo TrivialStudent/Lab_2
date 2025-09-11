@@ -8,7 +8,7 @@ def search_book():
     out = None
     while True:
         try:
-            choice = int(input("Please enter 1 if you would like to search for any book certain criteria, or 2 if you would only like to search for full matches: "))
+            choice = int(input("Please enter 1 if you would like to search for any book matching a certain criteria, or 2 if you would only like to search for full matches: "))
             if choice in [1, 2]:
                 break
         except ValueError:
@@ -42,8 +42,14 @@ def search_book():
 
 
 def add_book():
-    title = input("Enter a title: ")
-    author = input("Enter a author: ")
+    while True:
+        title = input("Enter a title: ")
+        if title:
+            break
+    while True:
+        author = input("Enter a author: ")
+        if author:
+            break
     while True:
         try:
             length = int(input("Enter number of pages: "))
@@ -52,8 +58,6 @@ def add_book():
             print("NO BOOK IS THAT SHORT")
         except ValueError:
             print("ENTER INT")
-
-
     while True:
         try:
             rating = float(input("Enter rating (0–5): "))
@@ -62,7 +66,10 @@ def add_book():
             print("Rating must be between 0 and 5.")
         except ValueError:
             print("Please enter a number (float or int) for rating.")
-    ISBN = input("Please enter book ISBN: ").strip()
+    while True:
+        ISBN = input("Please enter book ISBN: ").strip()
+        if ISBN:
+            break
     while True:
         temp_status = input("Enter book status (available/checked out or boolean): ")
         status = utils.check_bool(temp_status)
@@ -70,8 +77,8 @@ def add_book():
             break
         print("invalid status")
     new_book = Book(title, author, length, rating, ISBN, status)
-    lib.add_book(new_book)
-    print(f"Following book added:\n{new_book}")
+    if lib.add_book(new_book) is not None:
+        print(f"Following book added:\n\n{new_book}\n")
 
 def delete_book():
     print("So you want to delete a book, please enter the title below")
@@ -80,9 +87,11 @@ def delete_book():
 
 def update_book():
     print("So you want to update a book, please enter the title, then **kwargs arguments for each key-value pair you wish to update")
-    title = input("title: ").strip()
-    key_value = input("**kwargs arguments: (title=str, author=str, pages=int, rating=float, ISBN=str, status=bool): ").strip()
-    print(lib.update(title,**utils.parse_kwarg(key_value)))
+    title = input("title: ")
+    key_value = input("**kwargs arguments: (title=str, author=str, pages=int, rating=float, ISBN=str, status=bool): ")
+    info = (utils.parse_kwarg(key_value))
+    print(info)
+    print(lib.update(title,**info))
 
 def sort_catalog():
     print("So you want to sort the catalog!")
@@ -90,7 +99,10 @@ def sort_catalog():
     if attribute not in ["title", "author", "rating", "ISBN", "pages", "status"]:
         print("ENTER AN ATTRIBUTE")
         return None
-    order = input("Do you want to sort by ascending or descending order? ")
+    while True:
+        order = input("Do you want to sort by ascending or descending order? ")
+        if order.lower() in ["ascending", "descending"]:
+            break
     sorted_books = lib.sort_by_alphabet(order, attribute)
     print("\n---- Sorted Catalog ----")
     utils.print_pretty(sorted_books)
@@ -99,7 +111,7 @@ def sort_catalog():
 def introduction():
     while True:
         print("Welcome To Santos Library!")
-        print("To begin, please enter a selection 1-6 (ints only!)")
+        print("To begin, please enter a selection 1-7 (ints only!)")
         print("1: add a book")
         print("2: search for a book")
         print("3: delete a book")
