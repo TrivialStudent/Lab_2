@@ -70,17 +70,39 @@ class Library:
         for book in self.books:
             if book.title.lower() == title_update.lower():
                 print(f"Book: {book.title} was found")
+                def check_type(key, value):
+                    if key == "pages":
+                        try:
+                            return int(value)
+                        except ValueError:
+                            print("Invalid pages value")
+                            return None
+                    if key == "rating":
+                        try:
+                            return float(value)
+                        except ValueError:
+                            print("Invalid rating")
+                            return None
+                    if key == "status":
+                        if isinstance(value, bool):
+                            return value
+                        return str(value).lower() in {"true", "yes", "available"}
+                    return value
                 for key, value in kwargs.items():
-                    setattr(book, key, value)
+                    setattr(book, key, check_type(key,value))
+            self._save_all()
             return book
+        print("NOT FOUND")
+        return None
+
 
     def sort_by_alphabet(self, start, param="title"):
-        if start.lower() == "descending":
+        if start.lower() == "ascending":
             return sorted(self.books, key=lambda book: getattr(book, param))
-        elif start.lower() == "ascending":
+        elif start.lower() == "descending":
             return sorted(self.books, key=lambda book: getattr(book,param), reverse=True)
         else:
-            print("Please enter ascending or descending for the first parameter")
+            print("Please enter ascending or descending correctly")
 
 
 
