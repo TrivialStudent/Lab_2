@@ -48,12 +48,12 @@ class Library:
 
     def searchFullMatch(self, **kwargs):
         search_res = []
-        matches =[]
         for book in self.books:
+            matches = []
             for key,value in kwargs.items():
                 matches.append(getattr(book, key) == value)
 
-            if all(matches):
+            if matches and all(matches):
                 search_res.append(book)
         return search_res
 
