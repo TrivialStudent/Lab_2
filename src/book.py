@@ -16,7 +16,10 @@ class Book:
         except (FileNotFoundError, json.JSONDecodeError):
             data = []
         entry = asdict(self)
-        data.append(entry)
+        if not any(b["ISBN"] == entry["ISBN"] for b in data):
+            data.append(entry)
+        else:
+            print(f"Book with ISBN {self.ISBN} already exists.")
         with open(json_data, 'w') as f:
             json.dump(data, f, indent=4)
 

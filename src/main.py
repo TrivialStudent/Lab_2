@@ -5,6 +5,7 @@ import utils
 lib = Library()
 
 def search_book():
+    out = None
     while True:
         try:
             choice = int(input("Please enter 1 if you would like to search for any book certain criteria, or 2 if you would only like to search for full matches: "))
@@ -15,25 +16,29 @@ def search_book():
     kwargs = input("Please enter your search criteria (title=str, author=str, pages=int, rating=float, ISBN=str, status=bool): ")
     if choice == 1:
         out = lib.searchAnyMatch(**utils.parse_kwarg(kwargs))
-        utils.print_pretty(out)
+        if out is not None:
+            utils.print_pretty(out)
     elif choice == 2:
         out = lib.searchFullMatch(**utils.parse_kwarg(kwargs))
-        utils.print_pretty(out)
+        if out is not None:
+            utils.print_pretty(out)
     else:
         print("Error occurred")
     while True:
         csv = input("Do you wish to save this to CSV (y/n)?")
         if csv == "y":
             try:
-                lib.export_to_csv(out)
-                print("Successfully exported to CSV")
-                break
+                if out:
+                    lib.export_to_csv(out)
+                    break
+                else:
+                    print("No results to export.")
             except Exception as e:
                 print(e)
         if csv == "n":
             break
-
-
+        else:
+            print("Enter y or n")
 
 
 def add_book():
@@ -57,13 +62,14 @@ def add_book():
             print("Rating must be between 0 and 5.")
         except ValueError:
             print("Please enter a number (float or int) for rating.")
-
-    print("Please enter book ISBN: ")
-    try:
-        ISBN = input()
-    except ValueError:
-        print("ENTER AN ISBN CORRECTLY")
-    new_book = Book(title, author, length, rating, ISBN)
+    ISBN = input("Please enter book ISBN: ").strip()
+    while True:
+        temp_status = input("Enter book status (available/checked out or boolean): ")
+        status = utils.check_bool(temp_status)
+        if status is not None:
+            break
+        print("invalid status")
+    new_book = Book(title, author, length, rating, ISBN, status)
     lib.add_book(new_book)
     print(f"Following book added:\n{new_book}")
 
@@ -80,8 +86,8 @@ def update_book():
 
 def sort_catalog():
     print("So you want to sort the catalog!")
-    attribute = input("enter what attribute you want to sort by (e.g. title, author, rating, ISBN, pages): ")
-    if attribute.lower() not in ["title", "author", "rating", "isbn", "pages"]:
+    attribute = input("enter what attribute you want to sort by (e.g. title, author, rating, ISBN, pages, status): ")
+    if attribute not in ["title", "author", "rating", "ISBN", "pages", "status"]:
         print("ENTER AN ATTRIBUTE")
         return None
     order = input("Do you want to sort by ascending or descending order? ")
@@ -119,11 +125,8 @@ def introduction():
                 elif choice == 7:
                     print("Thank You!")
                     break
-
-
-
         except ValueError:
-            "ENTER AN INTEGER"
+            print("ENTER AN INTEGER")
 
 
 
