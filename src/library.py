@@ -22,9 +22,9 @@ class Library:
             json.dump([book.__dict__ for book in self.books], f, indent=4)
     def view_all(self):
         return self.books
-
-    def export_to_csv(self):
-        df = pd.DataFrame([book.__dict__ for book in self.books])
+    @staticmethod
+    def export_to_csv(data):
+        df = pd.DataFrame([book.__dict__ for book in data])
         print(df)
         df.to_csv("C:/Users/Stoic/OneDrive/Desktop/Lab2/Lab_2/data/export.csv", index=False)
 

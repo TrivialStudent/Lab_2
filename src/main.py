@@ -17,13 +17,25 @@ def search_book():
     if choice == 1:
         out = lib.searchAnyMatch(**utils.parse_kwarg(kwargs))
         utils.print_pretty(out)
-        return out
     elif choice == 2:
         out = lib.searchFullMatch(**utils.parse_kwarg(kwargs))
         utils.print_pretty(out)
-        return out
-    print("Error occured")
-    return None
+    else:
+        print("Error occurred")
+    while True:
+        csv = input("Do you wish to save this to CSV (y/n)?")
+        if csv == "y":
+            try:
+                lib.export_to_csv(out)
+                print("Successfully exported to CSV")
+                break
+            except Exception as e:
+                print(e)
+        if csv == "n":
+            break
+
+
+
 
 def add_book():
     title = input("Enter a title: ")
