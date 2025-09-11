@@ -4,17 +4,6 @@ from library import Library
 lib = Library()
 
 
-def get_step():
-    try:
-        choice = int(input("Enter your choice: "))
-    except ValueError:
-        print("ENTER AN INTEGER")
-    if choice < 1 or choice > 6:
-        print("ENTER BETWEEN 1 AND 6")
-        get_step()
-    if choice == 1:
-        add_book()
-
 def search_book():
     while True:
         try:
