@@ -4,7 +4,6 @@ import utils
 
 lib = Library()
 
-
 def search_book():
     while True:
         try:
