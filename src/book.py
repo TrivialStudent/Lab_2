@@ -1,6 +1,5 @@
 import json
 from dataclasses import dataclass, asdict
-from types import SimpleNamespace
 
 @dataclass
 class Book:

@@ -1,15 +1,7 @@
 [
     {
-        "title": "Shadows of Eternity",
-        "author": "Maya Sterling",
-        "pages": 342,
-        "rating": 4.2,
-        "ISBN": "978-0451",
-        "status": true
-    },
-    {
-        "title": "The Quantum Voyage",
-        "author": "Alan Torres",
+        "title": "Kevin Adventure",
+        "author": "Lorcan",
         "pages": 198,
         "rating": 3.9,
         "ISBN": "978-1734",
