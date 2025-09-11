@@ -1,5 +1,6 @@
 from book import Book
 from library import Library
+import utils
 
 lib = Library()
 
@@ -7,11 +8,22 @@ lib = Library()
 def search_book():
     while True:
         try:
-            choice = int(input("Please enter 1 if you would like to search for any book (searchAny) certain criteria, or 2 if you would only like to search for full matches"))
+            choice = int(input("Please enter 1 if you would like to search for any book certain criteria, or 2 if you would only like to search for full matches: "))
             if choice in [1, 2]:
                 break
         except ValueError:
             print("ENTER 1 or 2")
+    kwargs = input("Please enter your search criteria (title=str, author=str, pages=int, rating=float, ISBN=str, status=bool): ")
+    if choice == 1:
+        out = lib.searchAnyMatch(**utils.parse_kwarg(kwargs))
+        utils.print_pretty(out)
+        return out
+    elif choice == 2:
+        out = lib.searchFullMatch(**utils.parse_kwarg(kwargs))
+        utils.print_pretty(out)
+        return out
+    print("Error occured")
+    return None
 
 def add_book():
     title = input("Enter a title: ")
@@ -40,7 +52,6 @@ def add_book():
         ISBN = input()
     except ValueError:
         print("ENTER AN ISBN CORRECTLY")
-        add_book()   
     new_book = Book(title, author, length, rating, ISBN)
     lib.add_book(new_book)
     print(f"Following book added:\n{new_book}")
@@ -54,15 +65,7 @@ def update_book():
     print("So you want to update a book, please enter the title, then **kwargs arguments for each key-value pair you wish to update")
     title = input("title: ").strip()
     key_value = input("**kwargs arguments: (title=str, author=str, pages=int, rating=float, ISBN=str, status=bool): ").strip()
-    parsed_data = {}
-    pairs = key_value.split(",")
-    for pair in pairs:
-        if "=" in pair:
-            key, value = pair.split("=", 1)
-            parsed_data[key.strip()] = value.strip()
-        else:
-            print(f"Skipped invalid pair: {pair}")
-    print(lib.update(title,**parsed_data))
+    print(lib.update(title,**utils.parse_kwarg(key_value)))
 
 def sort_catalog():
     print("So you want to sort the catalog!")
@@ -73,8 +76,7 @@ def sort_catalog():
     order = input("Do you want to sort by ascending or descending order? ")
     sorted_books = lib.sort_by_alphabet(order, attribute)
     print("\n---- Sorted Catalog ----")
-    for i, book in enumerate(sorted_books, 1):
-        print(f"\n#{i}\n{book}")
+    utils.print_pretty(sorted_books)
 
 
 def introduction():
@@ -100,8 +102,7 @@ def introduction():
                 elif choice == 4:
                     update_book()
                 elif choice == 5:
-                    for index, book in enumerate(lib.books):
-                        print(f"\n#{index}\n{book}")
+                    utils.print_pretty(lib.books)
                 elif choice == 6:
                     sort_catalog()
                 elif choice == 7:
