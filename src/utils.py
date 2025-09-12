@@ -1,4 +1,3 @@
-
 def parse_kwarg(data: str) -> dict:
     parsed_data = {}
     if not data:
@@ -22,6 +21,8 @@ def parse_kwarg(data: str) -> dict:
     return parsed_data
 
 def print_pretty(book_data):
+    if len(book_data) == 0:
+        print("No books in the catalog yet.")
     for i, book in enumerate(book_data, 1):
         print(f"\n#{i}\n{book}")
 
@@ -52,4 +53,3 @@ def filter_for_search(self, key, value):
             return value
     if key == "status":
         return check_bool(value)
-
