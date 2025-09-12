@@ -25,7 +25,18 @@ def print_pretty(book_data):
     for i, book in enumerate(book_data, 1):
         print(f"\n#{i}\n{book}")
 
-
+def check_bool(data: str) -> bool:
+    if not data:
+        return None
+    truthy = {"true", "yes", "y", "t", "1", "available"}
+    falsey = {"false", "no", "n", "f", "0", "checked out"}
+    normalized = data.lower().strip()
+    if normalized in truthy:
+        return True
+    elif normalized in falsey:
+        return False
+    else:
+        return None
 
 def filter_for_search(self, key, value):
 
