@@ -30,7 +30,7 @@ class Library:
         #turns self.books into CSV using pandas
         df = pd.DataFrame([book.__dict__ for book in data])
         print(df)
-        df.to_csv("C:/Users/Stoic/OneDrive/Desktop/Lab_02/data/export.csv", index=False)
+        df.to_csv("/Users/alangalym/Desktop/week2lab/Lab_2/data", index=False)
 
     def delete(self, title: str):
         for index, book in enumerate(self.books):
@@ -123,6 +123,3 @@ class Library:
             return sorted(self.books, key=lambda book: getattr(book,param), reverse=True)
         else:
             print("Please enter ascending or descending correctly")
-
-
-

@@ -110,6 +110,7 @@ def sort_catalog():
 
 def introduction():
     while True:
+        print("")
         print("Welcome To Santos Library!")
         print("To begin, please enter a selection 1-7 (ints only!)")
         print("1: add a book")
@@ -139,10 +140,6 @@ def introduction():
                     break
         except ValueError:
             print("ENTER AN INTEGER")
-
-
-
-
 
 if __name__ == '__main__':
     introduction()
