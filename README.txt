@@ -11,7 +11,7 @@ edit a book, see the full book catalog, and sort the full book catalog.
 Ensure libraries are installed:
     - pip install pandas
 
-Add the absolute path to your local "data folder" for CSV exports.
+Add the absolute path to your local files for CSV and JSON export, this can be done in the library.py file.
     - Example: "C:/Users/JohnDoe/OneDrive/Desktop/Lab_02/data/export.csv"
 
 Run main.py.
